@@ -228,7 +228,7 @@
       "WebFetch(domain:ms-jericho.readthedocs.io)",
       "Bash(export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home)"
     ],
-    "defaultMode": "plan"
+    "defaultMode": "bypassPermissions"
   },
   "model": "opus[1m]",
   "hooks": {

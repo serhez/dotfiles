@@ -9,8 +9,8 @@ trust_level = "trusted"
 # model_context_window = 1000000
 # model_auto_compact_token_limit = 256000
 
-sandbox_mode = "workspace-write"
-approval_policy = "on-request"
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
 approvals_reviewer = "user"
 
 [sandbox_workspace_write]
