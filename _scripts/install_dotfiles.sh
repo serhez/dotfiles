@@ -238,6 +238,11 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
 	# Generic installs for MacOS
 	xcode-select --install
 
+	# Google Cloud CLI (Apple Silicon)
+	curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-darwin-arm.tar.gz
+	tar -xf google-cloud-cli-darwin-arm.tar.gz
+	./google-cloud-sdk/install.sh
+
 	# Generic settings for MacOS
 	ln -h -f -s -- /Applications/Alacritty.app/Contents/Resources/61/alacritty ~/.terminfo/61/alacritty
 	ln -h -f -s -- /Applications/Alacritty.app/Contents/Resources/61/alacritty-direct ~/.terminfo/61/alacritty-direct

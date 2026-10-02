@@ -16,6 +16,8 @@ Use `make install` to install all dependencies and configure the environment.
 
 The installer supports Arch Linux and MacOS.
 
+On MacOS, it also downloads and runs the Google Cloud CLI installer for Apple Silicon.
+
 Note that I have not tested the installer too much so it may not work; I don't really care as what really matters to me is that all steps and dependencies of my working environment are recorded somewhere.
 
 ## Forking
