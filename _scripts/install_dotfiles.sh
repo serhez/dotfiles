@@ -231,6 +231,7 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
 	brew install --cask numi
 	brew install --cask zotero
 	brew install --cask unnaturalscrollwheels
+	brew install --cask mac-mouse-fix # trackpad-style swipes from the Imprint keyboard's trackballs (see its config README)
 	brew install --cask postman
 	brew install --cask visual-studio-code
 	brew install --cask vorssaint
