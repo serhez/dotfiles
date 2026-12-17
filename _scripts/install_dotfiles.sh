@@ -323,6 +323,7 @@ cp ./.config/.prettierrc ~/.config
 
 mkdir -p ~/.claude ~/.codex ~/.config/opencode
 cp ./.claude/settings.json ~/.claude/settings.json
+cp ./.claude/keybindings.json ~/.claude/keybindings.json
 cp ./.claude/statusline-command.sh ~/.claude/statusline-command.sh
 cp ./.codex/AGENTS.md ~/.codex/AGENTS.md
 cp ./.codex/config.toml ~/.codex/config.toml

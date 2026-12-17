@@ -33,7 +33,7 @@ I use Neovim as a text editor. I have a [Neovim config](https://github.com/serhe
 The fetch and install scripts track:
 
 - Shared global instructions in `~/.codex/AGENTS.md`, linked from Claude Code and OpenCode's instruction paths.
-- Claude Code's settings and status-line script from `~/.claude/`.
+- Claude Code's settings, keybindings, and status-line script from `~/.claude/`.
 - Codex's configuration from `~/.codex/config.toml`, excluding ChatGPT-app
   runtime paths, bundled local marketplace paths, and hook trust cache.
 - OpenCode's main configuration at `~/.config/opencode/opencode.jsonc`.
@@ -47,3 +47,32 @@ configuration and regenerates Herdr's managed Claude, Codex, and OpenCode
 integrations. It also installs Herdr's official shared agent skill for Claude
 Code and Codex. Runtime state, logs, session data, generated integration hooks,
 plugin registries, downloaded plugin sources, and skill caches are not tracked.
+
+### Find in Kitty
+
+`Cmd+F` uses `.config/kitty/herdr_find.py` to inspect the selected pane in a local
+Herdr session:
+
+- Claude: opens its transcript viewer (`Ctrl+O`); `/` searches the conversation.
+- Codex: opens transcript search (`F3`).
+- Other programs: enters Herdr copy mode; `/` searches retained terminal history.
+
+Outside Herdr, the same shortcut opens Kitty's scrollback search. The dispatcher
+supports named local sessions. SSH clients and selected saved SSH machines show
+an unsupported-target notice. It uses Herdr's server focus, so simultaneous
+clients viewing different panes in the same session are not supported.
+An unavailable server or failed lookup sends no keys.
+When the foreground process reports only `herdr`, the dispatcher resolves it
+from that process's PATH, then checks `~/.local/bin`, `/opt/homebrew/bin`, and
+`/usr/local/bin`, so it also works with a restricted GUI environment.
+
+The Kitty directory is copied by the existing fetch/install scripts. Herdr keeps
+its own `Cmd+F` copy-mode binding as the dispatcher's fallback and for use in
+other terminals. Claude's own `Cmd+F` transcript binding applies when Herdr does
+not intercept that key.
+
+Check routing with:
+
+```sh
+python3 -m unittest discover -s tests -p herdr_find.py
+```
