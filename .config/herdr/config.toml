@@ -91,7 +91,7 @@ rename_workspace = ["cmd+shift+r", "alt+shift+r", "prefix+shift+w"]
 close_workspace  = "prefix+shift+d"
 workspace_picker = "prefix+w"
 toggle_sidebar   = ["cmd+b", "alt+b", "prefix+b"]
-goto             = ["cmd+g", "alt+g", "prefix+g"]  # spaces/tabs navigator
+goto             = ""  # Canopy replaces the native go-to picker
 
 # Worktrees are worktree-backed spaces, not a separate list, so they also show
 # up under cmd+s. These are the only worktree-specific actions Herdr has; they
@@ -189,46 +189,31 @@ description = "close tab (confirm)"
 width = 42
 height = 7
 
-# tmux: bind -n 'M-s' run-shell "sesh connect ..." via fzf-tmux -p 50%,65%
-# Recent Navigator opens directly on the requested MRU view. Tab/Shift-Tab
-# cycles through its other views. Herdr's native spaces/tabs navigator remains
-# available on cmd+g.
-[[keys.command]]
-key = "cmd+a"
-type = "plugin_action"
-command = "beyondlex.herdr-recent-navigator.focus-agents"
-description = "recent agents"
-
-[[keys.command]]
-key = "alt+a"
-type = "plugin_action"
-command = "beyondlex.herdr-recent-navigator.focus-agents"
-description = "recent agents"
-
+# Canopy searches workspaces, worktrees, tabs, and panes.
 [[keys.command]]
 key = "cmd+s"
 type = "plugin_action"
-command = "beyondlex.herdr-recent-navigator.focus-workspaces"
-description = "recent workspaces"
+command = "serhez.herdr-canopy.toggle"
+description = "Canopy"
 
 [[keys.command]]
 key = "alt+s"
 type = "plugin_action"
-command = "beyondlex.herdr-recent-navigator.focus-workspaces"
-description = "recent workspaces"
+command = "serhez.herdr-canopy.toggle"
+description = "Canopy"
 
-# Temporary comparison bindings for Herdr Pickers.
+# Canopy agents-only navigation.
 [[keys.command]]
-key = "cmd+shift+a"
-type = "shell"
-command = "herdr plugin action invoke herdr-pickers.agents"
-description = "Herdr Pickers agents"
+key = "cmd+a"
+type = "plugin_action"
+command = "serhez.herdr-canopy.toggle-agents"
+description = "Canopy Agents"
 
 [[keys.command]]
-key = "cmd+shift+s"
-type = "shell"
-command = "herdr plugin action invoke herdr-pickers.workspaces"
-description = "Herdr Pickers workspaces"
+key = "alt+a"
+type = "plugin_action"
+command = "serhez.herdr-canopy.toggle-agents"
+description = "Canopy Agents"
 
 # tmux: bind-key -n 'M-h' if-shell "$is_vim" 'send-keys M-h' { select-pane -L }
 # The plugin forwards ctrl+h/j/k/l into a pane running vim/nvim and moves
