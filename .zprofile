@@ -16,6 +16,14 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     export TERMINFO=/usr/share/terminfo:$HOME/.terminfo
 
+    # kitty keeps its xterm-kitty entry inside the app bundle, outside both
+    # paths above, so a kitty window would otherwise run with a TERM it cannot
+    # look up. Do not set TERM here to paper over that: herdr gives its panes
+    # xterm-256color, and a login shell re-exporting TERM would overwrite it.
+    kitty_terminfo=/Applications/kitty.app/Contents/Resources/kitty/terminfo
+    [[ -d $kitty_terminfo ]] && export TERMINFO="$TERMINFO:$kitty_terminfo"
+    unset kitty_terminfo
+
     architecture=$(uname -m)
     case $architecture in
         # Mac Intel silicon
@@ -54,7 +62,6 @@ export VISUAL=nvim
 export PAGER=most
 export MANPAGER="nvim -c 'Man!' -o -"
 export BAT_THEME="TwoDark"
-export TERM="tmux-256color"
 export XDG_CONFIG_HOME=$HOME/.config
 
 # Path
@@ -108,3 +115,9 @@ fi
 source $HOME/.secrets
 
 export PATH="$HOME/.elan/bin:$PATH"
+
+# Projects
+export AD_SIGNALS_DATA=$HOME/dev/ad-signals/data
+
+# Ai2
+export BEAKER_TOKEN=$(beaker account token)

@@ -58,7 +58,7 @@ bindkey '^n' history-search-forward
 # Add wisely, as too many plugins slow down shell startup.
 zstyle ':omz:plugins:nvm' lazy yes
 # Keep ssh-agent out of the plugin list so keys are requested only on actual SSH use.
-plugins=(dotenv command-not-found gitfast gh ssh docker docker-compose kubectl pip npm nvm)
+plugins=(command-not-found gitfast gh ssh docker docker-compose kubectl pip npm nvm)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -141,6 +141,9 @@ zinit ice depth=1
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
+# Use Zsh's native input engine with a 10 ms key sequence timeout.
+ZVM_READKEY_ENGINE=zle
+ZVM_KEYTIMEOUT=0.01
 zinit light jeffreytse/zsh-vi-mode
 zinit light Aloxaf/fzf-tab
 
@@ -214,9 +217,9 @@ export TMUX_PLUGIN_MANAGER_PATH="$HOME/.config/tmux/plugins/"
 # Herdr's server keeps the environment of whatever launched it, so its panes can
 # inherit TMUX/TERM_PROGRAM from a tmux session they are not actually part of.
 # Drop those only when tmux disowns this shell's $TMUX_PANE: a real tmux running
-# inside a herdr pane still claims it, and keeps its variables. TERM cannot be
-# repaired here -- herdr passes the outer terminal's TERM through, so a server
-# started from tmux hands every pane "tmux-256color" until it is restarted.
+# inside a herdr pane still claims it, and keeps its variables. TERM is not part
+# of this: herdr sets its panes to xterm-256color itself, and ~/.zprofile owns
+# whatever the outer terminal reports.
 if [[ -n "${HERDR_ENV:-}" && -n "${TMUX:-}" ]]; then
     if ! tmux list-panes -a -F '#{pane_id}' 2>/dev/null | grep -qxF "${TMUX_PANE:-}"; then
         unset TMUX TMUX_PANE TMUX_PLUGIN_MANAGER_PATH TERM_PROGRAM TERM_PROGRAM_VERSION
@@ -248,3 +251,9 @@ zinit light-mode for \
 
 # Added by Antigravity
 export PATH="/Users/ser/.antigravity/antigravity/bin:$PATH"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc'; fi
