@@ -1,7 +1,10 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "xhigh"
 personality = "pragmatic"
 plan_mode_reasoning_effort = "high"
+approvals_reviewer = "user"
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
 
 [projects."/Users/ser/dev/llenvs"]
 trust_level = "trusted"
@@ -9,9 +12,6 @@ trust_level = "trusted"
 # model_context_window = 1000000
 # model_auto_compact_token_limit = 256000
 
-sandbox_mode = "danger-full-access"
-approval_policy = "never"
-approvals_reviewer = "user"
 
 [sandbox_workspace_write]
 writable_roots = ["/Users/ser/.config/nvim", "/Users/ser/dev"]
@@ -76,6 +76,30 @@ trust_level = "trusted"
 [projects."/Users/ser/.config/herdr"]
 trust_level = "trusted"
 
+[projects."/Users/ser/dev/assets-intern"]
+trust_level = "trusted"
+
+[projects."/Users/ser/dev/sdpo-tts"]
+trust_level = "trusted"
+
+[projects."/Users/ser/dev/awca"]
+trust_level = "trusted"
+
+[projects."/Users/ser/dev/asta"]
+trust_level = "trusted"
+
+[projects."/Users/ser/dev/ad-signals"]
+trust_level = "trusted"
+
+[projects."/Users/ser/dev/literature-scout/.local/data/session-replay/repo"]
+trust_level = "trusted"
+
+[projects."/private/tmp/claude-501/-Users-ser--config/849245af-dd75-4d77-a694-b34431967534/scratchpad/codex-probe"]
+trust_level = "trusted"
+
+[projects."/Users/ser/.cache/agent-review-test/toy"]
+trust_level = "trusted"
+
 [notice]
 hide_rate_limit_model_nudge = true
 
@@ -98,11 +122,14 @@ status_line = [
   "five-hour-limit",
   "weekly-limit",
 ]
+screen_reader_detection_done = true
+show_tooltips = false
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 1
 gpt-6-astra = 4
+"gpt-6.1-sol" = 4
 
 [mcp_servers.fff]
 command = "fff-mcp"
@@ -110,11 +137,29 @@ command = "fff-mcp"
 [mcp_servers.fff.tools.find_files]
 approval_mode = "approve"
 
+[mcp_servers.fff.tools.grep]
+approval_mode = "approve"
+
 [mcp_servers.fff.tools.multi_grep]
 approval_mode = "approve"
 
-[mcp_servers.fff.tools.grep]
-approval_mode = "approve"
+[mcp_servers.overleaf]
+command = "/opt/homebrew/bin/node"
+args = ["/Users/ser/.local/share/overleaf-mcp/overleaf-mcp-server.js"]
+
+[mcp_servers.overleaf.env]
+OVERLEAF_PROJECTS_CONFIG = "/Users/ser/.config/overleaf-mcp/projects.json"
+TMPDIR = "/Users/ser/.cache/overleaf-mcp/codex"
+
+[mcp_servers.zotero]
+command = "/Users/ser/.local/bin/zotero-mcp"
+
+[mcp_servers.zotero.env]
+ZOTERO_EMBEDDING_MODEL = "default"
+ZOTERO_LOCAL = "true"
+
+[mcp_servers.superlogical]
+url = "https://www.superlogical.com/rex/community-mcp"
 
 [plugins."github@openai-curated"]
 enabled = true
@@ -147,6 +192,9 @@ enabled = true
 enabled = true
 
 [plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
 enabled = true
 
 [desktop]
