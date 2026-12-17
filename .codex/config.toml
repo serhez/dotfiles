@@ -94,9 +94,6 @@ trust_level = "trusted"
 [projects."/Users/ser/dev/literature-scout/.local/data/session-replay/repo"]
 trust_level = "trusted"
 
-[projects."/private/tmp/claude-501/-Users-ser--config/849245af-dd75-4d77-a694-b34431967534/scratchpad/codex-probe"]
-trust_level = "trusted"
-
 [projects."/Users/ser/.cache/agent-review-test/toy"]
 trust_level = "trusted"
 
