@@ -15,7 +15,9 @@ output=""
 
 # 1. Model name + effort level
 if [ -n "$model" ]; then
-    effort=$(jq -r '.effortLevel // empty' ~/.claude/settings.json 2>/dev/null)
+    model_id=$(echo "$input" | jq -r '.model.id // empty')
+    effort=$(echo "$input" | jq -r '.effort.level // empty')
+    [ -z "$effort" ] && effort=$(jq -r --arg m "$model_id" '.modelSettings[$m].effortLevel // .effortLevel // empty' ~/.claude/settings.json 2>/dev/null)
     if [ -n "$effort" ]; then
         effort_upper=$(echo "$effort" | tr '[:lower:]' '[:upper:]')
         output="${output}$(printf "󰧑 %s [%s]${reset}" "$model" "$effort_upper")"
@@ -27,8 +29,15 @@ fi
 # 2. Context window remaining
 if [ -n "$remaining" ]; then
     pct=$(printf "%.0f" "$remaining")
-    output="${output}$(printf " ·  %.0f%% free${reset}" "$pct")\n"
+    output="${output}$(printf " ·  %.0f%% free${reset}" "$pct")"
 fi
+
+# 2b. Usage limits (5-hour and weekly), shown only when Claude Code reports them
+five=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
+week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
+[ -n "$five" ] && output="${output}$(printf " · 5h %.0f%%${reset}" "$five")"
+[ -n "$week" ] && output="${output}$(printf " · 7d %.0f%%${reset}" "$week")"
+output="${output}\n"
 
 # Newline
 output="${output}\n"
