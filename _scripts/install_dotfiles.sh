@@ -261,6 +261,21 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
 	killall Dock
 	killall Finder
 
+	# Unicode Hex Input as the only input source, replacing U.S.: the Imprint keyboard types
+	# Unicode characters through it (see its config README)
+	swift - <<-'EOF'
+		import Carbon
+		func source(_ id: String) -> TISInputSource? {
+			let filter = [kTISPropertyInputSourceID: id] as CFDictionary
+			return (TISCreateInputSourceList(filter, true)?.takeRetainedValue() as? [TISInputSource])?.first
+		}
+		guard let hex = source("com.apple.keylayout.UnicodeHexInput"),
+			TISEnableInputSource(hex) == noErr, TISSelectInputSource(hex) == noErr else {
+			fatalError("could not select the Unicode Hex Input source")
+		}
+		if let us = source("com.apple.keylayout.US") { TISDisableInputSource(us) }
+	EOF
+
 	# Rosetta 2
 	sudo softwareupdate --install-rosetta --agree-to-license
 
